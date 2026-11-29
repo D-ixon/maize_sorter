@@ -1,32 +1,34 @@
 #include <Arduino.h>
-#include <ESP32Servo.h>
+#include <WiFi.h>
 
-// put function declarations here:
-// int myFunction(int, int);
 
-const int SERV_17 = 17;
-Servo myServo;
+const char* ssid = "Manigy";
+const char* password = "qwerty";
+
 
 void setup() {
 
-  myServo.attach(SERV_17);
+  Serial.begin(115200);
 
-  // put your setup code here, to run once:
-  // int result = myFunction(2, 3);
+  Serial.println("Connecting to WiFi...");
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED){
+    delay(500);
+    Serial.println(".");
+  }
+  Serial.println();
+  Serial.println("Connected");
+
+  Serial.println("IP Address: ");
+  Serial.println(WiFi.localIP());
+
+  Serial.print("Connected to: ");
+  Serial.println(WiFi.SSID());
 
 }
 
 void loop() {
 
-  myServo.write(90);
-  delay(500);
-
-  myServo.write(0);
-  delay(0);
-  // put your main code here, to run repeatedly:
 }
-
-// put function definitions here:
-// int myFunction(int x, int y) {
-//   return x + y;
-// }
