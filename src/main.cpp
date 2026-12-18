@@ -1,34 +1,25 @@
-#include <Arduino.h>
-#include <WiFi.h>
+#include <ESP32Servo.h>
 
+Servo sservo;  
 
-const char* ssid = "Manigy";
-const char* password = "qwerty";
-
+const int servoPin = 32;
 
 void setup() {
 
   Serial.begin(115200);
+  sservo.attach(servoPin);
 
-  Serial.println("Connecting to WiFi...");
-
-  WiFi.begin(ssid, password);
-
-  while (WiFi.status() != WL_CONNECTED){
-    delay(500);
-    Serial.println(".");
-  }
-  Serial.println();
-  Serial.println("Connected");
-
-  Serial.println("IP Address: ");
-  Serial.println(WiFi.localIP());
-
-  Serial.print("Connected to: ");
-  Serial.println(WiFi.SSID());
 
 }
 
 void loop() {
 
+  Serial.println("servo moving 90");
+  sservo.write(90);
+  delay(5000);
+
+  Serial.println("Servo completing at 180");
+  sservo.write(180);
+  delay(3000);
+  
 }
