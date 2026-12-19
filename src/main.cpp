@@ -1,4 +1,5 @@
 #include <ESP32Servo.h>
+#include <esp_camera.h>
 
 /* the servo is a class and so it must be instantiated before 
 it can be used so here its been instantiated and the name is SSERVO*/
